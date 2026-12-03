@@ -29,6 +29,7 @@
         <div class="fila-horizontal">
       <img src="img/f0cd8b9a82f3e355cac02d9d1a59464c.jpg" alt="Detalle especial" class="imagen-revelacion">
       <img src="img/093d72a052a51dd6101c1d3ae5722832.jpg" alt="" class="imagen-revelacion">
+      
       </div>
       <p id="mensaje-revelacion" class="mensaje-revelacion">
         Feliz cumpleaños. Este pequeño espacio es para ti.
@@ -100,14 +101,8 @@
       </section>
     </div>
 
-    <!-- PLANO CÓSMICO GIRATORIO DE IDIOMAS -->
-    <section>
-      <h2>Universo de palabras 🌙</h2>
-      <p class="centro">Gira la rueda o toca una frase para explorar distintas formas de decirlo.</p>
-      <div class="centro">
-        <button type="button" class="btn" id="btn-abrir-universo">Abrir rueda</button>
-      </div>
-
+   <!-- PLANO CÓSMICO GIRATORIO DE IDIOMAS -->
+    <section class="seccion-universo">
       <div id="plano-universo" class="plano-universo" hidden>
         <div class="resumen-idioma">
           <span id="idioma-seleccionado-nombre" class="nombre-idioma">Español</span>
@@ -115,13 +110,30 @@
         </div>
 
         <div id="astrolabio" class="astrolabio">
+          <svg class="capa-constelaciones" viewBox="0 0 200 200" aria-hidden="true">
+            <line class="linea-radial" x1="100" y1="100" x2="100" y2="12" />
+            <line class="linea-radial" x1="100" y1="100" x2="162" y2="38" />
+            <line class="linea-radial" x1="100" y1="100" x2="188" y2="100" />
+            <line class="linea-radial" x1="100" y1="100" x2="162" y2="162" />
+            <line class="linea-radial" x1="100" y1="100" x2="100" y2="188" />
+            <line class="linea-radial" x1="100" y1="100" x2="38" y2="162" />
+            <line class="linea-radial" x1="100" y1="100" x2="12" y2="100" />
+            <line class="linea-radial" x1="100" y1="100" x2="38" y2="38" />
+          </svg>
+
           <div id="rueda-idiomas" class="rueda-idiomas"></div>
-          <div class="centro-astrolabio">✨</div>
+          <div class="centro-astrolabio"></div>
         </div>
 
         <div class="centro">
-          <button type="button" class="btn btn-pequeno" id="btn-cerrar-universo">Ocultar rueda</button>
+          <button type="button" class="btn-ocultar-rueda" id="btn-cerrar-universo">Ocultar rueda</button>
         </div>
+      </div>
+
+      <div id="cabecera-universo-cerrado" class="centro">
+        <h2>Universo de palabras 🌙</h2>
+        <p class="centro">Gira la rueda o toca una frase para explorar distintas formas de decirlo.</p>
+        <button type="button" class="btn" id="btn-abrir-universo">Abrir rueda</button>
       </div>
     </section>
 
@@ -133,9 +145,12 @@
       </div>
 
       <div id="panel-fotos" class="galeria" hidden>
-        <img src="img/cita.jpeg" alt="Recuerdo especial" class="foto-recuerdo">
+        <img src="img/cita.jpeg" alt="" class="foto-recuerdo">
         <img src="img/recuerdo.jpeg" alt="" class="foto-recuerdo">
         <img src="img/foto divertida.jpeg" alt="" class="foto-recuerdo">
+        <img src="img/foto de pantalla.jpeg" alt="" class="foto-recuerdo">
+        <img src="img/WhatsApp Image 2026-11-09 at 7.32.47 PM.jpeg" alt="" class="foto-recuerdo">
+       
       </div>
     </section>
 

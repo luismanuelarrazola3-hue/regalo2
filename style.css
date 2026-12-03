@@ -229,40 +229,249 @@ section {
   margin-bottom: 8px;
 }
 
-/* --- PLANO CÓSMICO DE IDIOMAS --- */
+/* --- PLANO CÓSMICO DE IDIOMAS Y CONSTELACIONES --- */
+
+.seccion-universo:has(.plano-universo:not([hidden])) {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
 .plano-universo {
-  margin-top: 14px;
-  padding: 14px;
-  border-radius: 16px;
-  background-color: #1c162b;
-  color: #fff6fa;
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  padding: 20px 22px 26px;
+  border-radius: 18px;
+  background-color: #090e1a;
+  background-image:
+    radial-gradient(circle at 50% 52%, rgba(235, 205, 138, 0.14), transparent 64%),
+    linear-gradient(180deg, rgba(8, 12, 24, 0.34) 0%, rgba(8, 12, 24, 0.52) 100%),
+    url("img/descarga\ \(1\).jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #f4f5f8;
+  box-shadow: 0 12px 28px rgba(8, 13, 26, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
 }
 
 .resumen-idioma {
-  text-align: center;
-  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-align: left;
+  z-index: 2;
 }
 
 .nombre-idioma {
-  display: block;
-  font-size: 0.85rem;
-  color: #f9b5d1;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #d6dbe8;
 }
 
 .frase-idioma {
-  font-size: 1.35rem;
+  font-size: 1.08rem;
+  font-weight: 700;
   color: #ffffff;
 }
 
+.astrolabio {
+  position: relative;
+  width: min(340px, 84vw);
+  height: min(340px, 84vw);
+  margin: 4px auto 8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(176, 154, 108, 0.16) 0%,
+    rgba(154, 136, 98, 0.1) 68%,
+    rgba(135, 120, 88, 0.05) 100%
+  );
+  border: 1px solid rgba(232, 206, 146, 0.38);
+  box-shadow:
+    inset 0 0 0 46px rgba(232, 206, 146, 0.05),
+    inset 0 0 0 47px rgba(232, 206, 146, 0.2),
+    inset 0 0 0 96px rgba(232, 206, 146, 0.04),
+    inset 0 0 0 97px rgba(232, 206, 146, 0.15);
+  touch-action: none;
+  user-select: none;
+}
+
+.capa-constelaciones {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.linea-radial {
+  stroke: rgba(236, 212, 156, 0.24);
+  stroke-width: 1;
+}
+
+.rueda-idiomas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  transition: transform 0.16s ease-out;
+}
+
+.nodo-idioma {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: rgba(16, 22, 38, 0.88);
+  color: #f4f5f8;
+  border: 1px solid rgba(236, 212, 156, 0.42);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.nodo-idioma:hover {
+  border-color: rgba(246, 220, 156, 0.85);
+  background-color: rgba(28, 36, 58, 0.94);
+}
+
+.nodo-idioma.activo {
+  background-color: #cf5c84;
+  border-color: #ffd9e6;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(207, 92, 132, 0.65);
+}
+
+.centro-astrolabio {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(16, 22, 38, 0.72);
+  border: 1px solid rgba(232, 206, 146, 0.48);
+  box-shadow: 0 0 16px rgba(232, 206, 146, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.btn-ocultar-rueda {
+  background-color: #cf5c84;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(207, 92, 132, 0.35);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-ocultar-rueda:hover {
+  background-color: #bc4b73;
+  transform: translateY(-1px);
+}
+/* Capa de constelaciones (SVG o div posicionado detrás del astrolabio) */
+.capa-constelaciones {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.plano-universo > :not(.capa-constelaciones) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Líneas y estrellas de constelación (si usas SVG en el HTML) */
+.linea-constelacion {
+  stroke: rgba(247, 214, 138, 0.45);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+  fill: none;
+}
+
+.linea-constelacion.activa {
+  stroke: rgba(255, 228, 158, 0.92);
+  stroke-width: 1.6;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 6px rgba(255, 228, 158, 0.65));
+}
+
+.estrella-constelacion {
+  fill: #ffe8a3;
+  filter: drop-shadow(0 0 5px rgba(255, 232, 163, 0.85));
+}
+
+.etiqueta-constelacion {
+  fill: rgba(255, 240, 196, 0.75);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Líneas radiales de constelación dentro del astrolabio */
 .astrolabio {
   position: relative;
   width: min(290px, 76vw);
   height: min(290px, 76vw);
   margin: 10px auto 14px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(255, 198, 224, 0.4);
+  border: 1.5px solid rgba(245, 212, 136, 0.45);
+  box-shadow:
+    inset 0 0 0 38px rgba(14, 18, 38, 0.25),
+    inset 0 0 0 39px rgba(245, 212, 136, 0.22),
+    inset 0 0 28px rgba(245, 212, 136, 0.14);
   touch-action: none;
   user-select: none;
+}
+
+.radio-constelacion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 1px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, rgba(245, 212, 136, 0.55), rgba(245, 212, 136, 0.1));
+  pointer-events: none;
+}
+
+.radio-constelacion::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffe8a3;
+  box-shadow: 0 0 8px rgba(255, 232, 163, 0.9);
 }
 
 .rueda-idiomas {
@@ -276,19 +485,20 @@ section {
   position: absolute;
   top: 50%;
   left: 50%;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(18, 24, 48, 0.78);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(245, 212, 136, 0.65);
   border-radius: 999px;
-  padding: 4px 9px;
-  font-size: 0.74rem;
+  padding: 5px 10px;
+  font-size: 0.75rem;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .nodo-idioma.activo {
-  background-color: var(--acento);
-  border-color: #ffffff;
+  background-color: rgba(212, 93, 135, 0.9);
+  border-color: #ffe49e;
+  box-shadow: 0 0 12px rgba(255, 228, 158, 0.55);
   font-weight: 700;
 }
 
@@ -297,10 +507,11 @@ section {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background-color: rgba(212, 93, 135, 0.25);
+  background-color: rgba(245, 212, 136, 0.16);
+  border: 1px solid rgba(245, 212, 136, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -67,8 +67,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- PLANO CÓSMICO GIRATORIO DE IDIOMAS ---
+  // --- PLANO CÓSMICO GIRATORIO DE IDIOMAS ---
   const btnAbrirUniverso = document.getElementById("btn-abrir-universo");
   const btnCerrarUniverso = document.getElementById("btn-cerrar-universo");
+  const cabeceraCerrado = document.getElementById("cabecera-universo-cerrado");
   const planoUniverso = document.getElementById("plano-universo");
   const astrolabio = document.getElementById("astrolabio");
   const ruedaIdiomas = document.getElementById("rueda-idiomas");
@@ -76,16 +78,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const fraseActivoEl = document.getElementById("idioma-seleccionado-frase");
 
   const idiomasCosmos = [
+    { frase: "Eu te amo", nombre: "Portugués" },
+    { frase: "사랑해", nombre: "Coreano" },
     { frase: "Te amo", nombre: "Español" },
     { frase: "I love you", nombre: "Inglés" },
     { frase: "Je t'aime", nombre: "Francés" },
     { frase: "Ti amo", nombre: "Italiano" },
-    { frase: "Eu te amo", nombre: "Portugués" },
     { frase: "Ich liebe dich", nombre: "Alemán" },
     { frase: "사랑해", nombre: "Coreano" },
     { frase: "愛してる", nombre: "Japonés" },
-    { frase: "Te quiero mucho", nombre: "A mi manera ❤️" }
+    { frase: "我爱你", nombre: "Chino mandarín" },
+    { frase: "Seni seviyorum", nombre: "Turco" },
+    { frase: "Σ' αγαπώ", nombre: "Griego" },
+    
   ];
+  
+    
+
 
   let anguloActual = 0;
   let arrastrando = false;
@@ -93,17 +102,21 @@ document.addEventListener("DOMContentLoaded", () => {
   let anguloInicialRueda = 0;
   let nodosCreados = [];
 
+  function normalizarAngulo360(deg) {
+    return ((deg % 360) + 360) % 360;
+  }
+
   function construirRueda() {
     if (!ruedaIdiomas || !astrolabio) return;
     ruedaIdiomas.innerHTML = "";
     nodosCreados = [];
 
     const total = idiomasCosmos.length;
-    const tamano = astrolabio.clientWidth || 300;
-    const radio = Math.max(68, tamano * 0.35);
+    const tamano = astrolabio.clientWidth || 340;
+    const radio = Math.max(105, tamano * 0.44);
 
     idiomasCosmos.forEach((item, index) => {
-      const anguloDeg = (360 / total) * index;
+      const anguloDeg = normalizarAngulo360((360 / total) * index);
       const anguloRad = ((anguloDeg - 90) * Math.PI) / 180;
       const x = Math.cos(anguloRad) * radio;
       const y = Math.sin(anguloRad) * radio;
@@ -112,10 +125,11 @@ document.addEventListener("DOMContentLoaded", () => {
       nodo.type = "button";
       nodo.className = "nodo-idioma";
       nodo.textContent = item.frase;
+      nodo.setAttribute("aria-label", `${item.nombre}: ${item.frase}`);
       nodo.style.marginLeft = `${x}px`;
       nodo.style.marginTop = `${y}px`;
       nodo.dataset.anguloBase = String(anguloDeg);
-      nodo.style.transform = `translate(-50%, -50%) rotate(${-anguloDeg}deg)`;
+      nodo.style.transform = `translate(-50%, -50%)`;
 
       nodo.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -137,8 +151,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const total = nodosCreados.length;
     if (!total) return;
 
-    const rotNorm = ((anguloActual % 360) + 360) % 360;
-    const anguloArriba = (360 - rotNorm) % 360;
+    const rotNorm = normalizarAngulo360(anguloActual);
+    const anguloArriba = normalizarAngulo360(360 - rotNorm);
     const paso = 360 / total;
     const indiceCercano = Math.round(anguloArriba / paso) % total;
 
@@ -164,15 +178,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnAbrirUniverso && planoUniverso) {
     btnAbrirUniverso.addEventListener("click", () => {
       planoUniverso.hidden = false;
-      btnAbrirUniverso.hidden = true;
+      if (cabeceraCerrado) cabeceraCerrado.hidden = true;
       construirRueda();
     });
   }
 
-  if (btnCerrarUniverso && planoUniverso && btnAbrirUniverso) {
+  if (btnCerrarUniverso && planoUniverso) {
     btnCerrarUniverso.addEventListener("click", () => {
       planoUniverso.hidden = true;
-      btnAbrirUniverso.hidden = false;
+      if (cabeceraCerrado) cabeceraCerrado.hidden = false;
     });
   }
 
