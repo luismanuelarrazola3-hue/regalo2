@@ -43,11 +43,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (toquesActuales === toquesMeta) {
         if (personajeIzq) {
-          personajeIzq.style.transform = `translate(92px, 0px) scale(1.08)`;
+          personajeIzq.style.transform = `translate(78px, 0px) scale(1.08)`;
           personajeIzq.classList.add("juntos");
         }
         if (personajeDer) {
-          personajeDer.style.transform = `translate(-92px, 0px) scale(1.08)`;
+          personajeDer.style.transform = `translate(-78px, 0px) scale(1.08)`;
           personajeDer.classList.add("juntos");
         }
         if (revelacionPortada) {
@@ -66,7 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- PLANO CÓSMICO GIRATORIO DE IDIOMAS ---
   // --- PLANO CÓSMICO GIRATORIO DE IDIOMAS ---
   const btnAbrirUniverso = document.getElementById("btn-abrir-universo");
   const btnCerrarUniverso = document.getElementById("btn-cerrar-universo");
@@ -241,16 +240,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // --- CUPÓN ---
-  const btnCupon = document.getElementById("btn-cupon");
-  const textoCupon = document.getElementById("texto-cupon");
-  const cajaCupon = document.getElementById("caja-cupon");
-  if (btnCupon && textoCupon && cajaCupon) {
-    btnCupon.addEventListener("click", () => {
-      textoCupon.textContent = "¡Anotado! Cuando nos veamos te lo entrego.";
-      cajaCupon.classList.add("cupon-canjeado");
-      btnCupon.textContent = "Listo ✅";
-      btnCupon.disabled = true;
+// --- COSAS QUE ME ENCANTAN DE TI ---
+  const btnSiguienteEncanta = document.getElementById("btn-siguiente-encanta");
+  const etiquetaEncanta = document.getElementById("etiqueta-encanta");
+  const textoEncanta = document.getElementById("texto-encanta");
+
+  const palabraClaveEncanta = "Razón"; // Puedes cambiar a "Motivo" o "Pensamiento"
+
+  const cosasQueMeEncantan = [
+    "Me gusta que seas tan sincera y comprensible todo el tiempo.",
+    "Me encanta cómo eres conmigo, porque actúas tal y como eres y amo eso de ti.",
+    "Amo tu risa y tus locuras; siento que a tu lado todos los días son muy bonitos. Así que no cambies, mi niña, eres increíble.",
+    "Te amo y a la vez te admiro por la mujer que eres. Sé que todas tus metas se cumplirán; eres única, corazón.",
+    "De verdad me fascina cómo eres y lo especial que resultas. Créeme que puedo seguir hablando de todo lo que me gusta de ti, y te lo estaré recordando siempre, mi niña. Te amo."
+  ];
+
+  let indiceEncanta = -1;
+
+  if (btnSiguienteEncanta && etiquetaEncanta && textoEncanta) {
+    btnSiguienteEncanta.addEventListener("click", () => {
+      indiceEncanta = (indiceEncanta + 1) % cosasQueMeEncantan.length;
+      etiquetaEncanta.textContent = `${palabraClaveEncanta} ${indiceEncanta + 1} de ${cosasQueMeEncantan.length}`;
+      textoEncanta.textContent = cosasQueMeEncantan[indiceEncanta];
+      btnSiguienteEncanta.textContent = `Ver otra ${palabraClaveEncanta.toLowerCase()}`;
     });
   }
 
