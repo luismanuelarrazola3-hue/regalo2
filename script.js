@@ -21,6 +21,31 @@ document.addEventListener("DOMContentLoaded", () => {
     revelacionPortada.classList.add("pantalla-oculta");
   }
 
+  // --- REGRESO DIRECTO A LA PARTE PRINCIPAL DESDE CARTA.HTML ---
+  function mostrarContenidoPrincipalDesdeHash() {
+    if (window.location.hash !== "#contenido-principal") return;
+
+    if (portadaRegalo) {
+      portadaRegalo.classList.add("pantalla-oculta");
+      portadaRegalo.hidden = true;
+    }
+
+    if (revelacionPortada) {
+      revelacionPortada.classList.add("pantalla-oculta");
+    }
+
+    if (contenidoPrincipal) {
+      contenidoPrincipal.classList.remove("pantalla-oculta");
+      contenidoPrincipal.hidden = false;
+      requestAnimationFrame(() => {
+        contenidoPrincipal.scrollIntoView({ behavior: "instant" });
+      });
+    }
+  }
+
+  mostrarContenidoPrincipalDesdeHash();
+  window.addEventListener("hashchange", mostrarContenidoPrincipalDesdeHash);
+
   if (btnCorazon && rellenoCorazon && progresoCorazon) {
     btnCorazon.addEventListener("click", () => {
       if (toquesActuales >= toquesMeta) return;
@@ -89,11 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { frase: "我爱你", nombre: "Chino mandarín" },
     { frase: "Seni seviyorum", nombre: "Turco" },
     { frase: "Σ' αγαπώ", nombre: "Griego" },
-    
   ];
-  
-    
-
 
   let anguloActual = 0;
   let arrastrando = false;
@@ -240,18 +261,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-// --- COSAS QUE ME ENCANTAN DE TI ---
+  // --- COSAS QUE ME ENCANTAN DE TI ---
   const btnSiguienteEncanta = document.getElementById("btn-siguiente-encanta");
   const etiquetaEncanta = document.getElementById("etiqueta-encanta");
   const textoEncanta = document.getElementById("texto-encanta");
 
-  const palabraClaveEncanta = "Razón"; // Puedes cambiar a "Motivo" o "Pensamiento"
+  const palabraClaveEncanta = "Razón";
 
   const cosasQueMeEncantan = [
     "Me gusta que seas tan sincera y comprensible todo el tiempo.",
     "Me encanta cómo eres conmigo, porque actúas tal y como eres y amo eso de ti.",
-    "Amo tu risa y tus locuras; siento que a tu lado todos los días son muy bonitos. Así que no cambies, mi niña, eres increíble.",
-    "Te amo y a la vez te admiro por la mujer que eres. Sé que todas tus metas se cumplirán; eres única, corazón.",
+    "Amo tu risa y tus locuras; siento que a tu lado todos los días son muy bonitos. Así que no cambies mi niña, eres increíble.",
+    "Te amo y a la vez te admiro por la mujer que eres. Sé que todas tus metas se cumplirán; eres única y especial corazón.",
     "De verdad me fascina cómo eres y lo especial que resultas. Créeme que puedo seguir hablando de todo lo que me gusta de ti, y te lo estaré recordando siempre, mi niña. Te amo."
   ];
 

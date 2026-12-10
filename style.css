@@ -543,3 +543,29 @@ section {
   margin-bottom: 16px;
   font-size: 0.98rem;
 }
+/* --- TARJETAS DE RECUERDOS CON DESCRIPCIÓN --- */
+.item-recuerdo {
+  width: 100%;
+  max-width: 280px;
+  background-color: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-recuerdo .foto-recuerdo {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.texto-recuerdo {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  text-align: center;
+  line-height: 1.45;
+  padding: 2px 4px 4px;
+}
