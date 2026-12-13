@@ -133,28 +133,36 @@ section {
   border-style: solid;
 }
 
-/* --- BLOQUES HORIZONTALES --- */
 .fila-horizontal {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  margin-bottom: 18px;
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
 }
 
 .fila-horizontal > section {
-  margin-bottom: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-@media (min-width: 640px) {
+/* Hace que el recuadro de ambas tarjetas crezca igual y centre su contenido */
+.fila-horizontal > section .respuesta-capsula {
+  margin-top: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
   .fila-horizontal {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-direction: column;
     align-items: stretch;
   }
 
-  .fila-horizontal > section {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  .fila-horizontal > section .respuesta-capsula {
+    flex: initial;
   }
 }
 
